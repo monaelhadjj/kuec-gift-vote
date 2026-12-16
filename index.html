@@ -30,7 +30,7 @@ header p{margin:0;font-size:18px;max-width:62ch;color:#DCE8F8}
 <header><div class="wrap">
 <h1>Vote for KUEC’s next signature gift</h1>
 <p>11 gift ideas from your colleagues. Open any gift to read the concept behind it, then vote for the one you would be proudest to give a KUEC visitor.</p>
-<div class="pills"><span class="pill">One vote per person</span><span class="pill">You can change it until voting closes</span><span class="pill r">Voting closes 31 December 2026</span></div>
+<div class="pills"><span class="pill">One vote per person</span><span class="pill">Your vote is final</span><span class="pill r">Voting closes 31 December 2026</span></div>
 </div></header>
 
 <style>
@@ -92,18 +92,24 @@ dialog::backdrop{background:rgba(14,23,38,.6)}
 
 
 <style>
-#thx{max-width:min(440px,92vw);text-align:center}
-#thx .tb{padding:32px 28px 26px;display:grid;gap:12px;justify-items:center}
+#thx,#cf{max-width:min(440px,92vw);text-align:center}
+#thx .tb,#cf .tb{padding:32px 28px 26px;display:grid;gap:12px;justify-items:center}
 #thx .ck{width:72px;height:72px;border-radius:50%;background:#0055B8;display:flex;align-items:center;justify-content:center}
-#thx h2{font-size:28px;color:var(--ink)}
-#thx p{margin:0;color:var(--soft)}
-#thx b{color:var(--blue)}
+#thx h2,#cf h2{font-size:28px;color:var(--ink)}
+#thx p,#cf p{margin:0;color:var(--soft)}
+#thx b,#cf b{color:var(--blue)}
 </style>
+<dialog id="cf" aria-labelledby="cft"><div class="tb">
+<h2 id="cft">Confirm your vote</h2>
+<p id="cfv"></p>
+<p style="font-size:14px">You can only vote once, and your vote can’t be changed afterwards.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px"><button class="b1" id="cfy">Yes, submit my vote</button><button class="b2" id="cfn">Go back</button></div>
+</div></dialog>
 <dialog id="thx" aria-labelledby="tht"><div class="tb">
 <div class="ck" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
 <h2 id="tht">Thank you for your vote!</h2>
 <p id="thv"></p>
-<p style="font-size:14px">You can change your vote until 31 December 2026.</p>
+<p style="font-size:14px">Your vote has been recorded. Results will be shared after voting closes on 31 December 2026.</p>
 <button class="b1" id="thd" style="margin-top:6px">Done</button>
 </div></dialog>
 <script>
@@ -135,13 +141,13 @@ const G={
 const pics=n=>(G[n]||[["e"+n,""]]).map(g=>Array.isArray(g)?{s:g[0]+".jpg",c:g[1]}:g);
 function car(n,big){const ps=pics(n),t=E.find(e=>e.n===n).t;
  return `<div class="car${big?" big":""}"><div class="sc" tabindex="0" aria-label="Pictures of Entry ${n}">${ps.map((p,i)=>`<figure class="sl">${p.v&&big?`<video src="img/${p.v}" poster="img/${p.s}" controls muted playsinline preload="none"></video>`:`<img src="img/${p.s}" alt="Entry ${n}: ${esc(t)}${p.c?" – "+esc(p.c):""}" loading="lazy"${big?"":` data-open="${n}"`}>`}${p.v&&!big?'<span class="play" aria-hidden="true">▶</span>':''}${p.c?`<figcaption>${esc(p.c)}</figcaption>`:''}</figure>`).join('')}</div>${ps.length>1?`<button class="nav pv" aria-label="Previous picture">‹</button><button class="nav nx" aria-label="Next picture">›</button><span class="ct">1 / ${ps.length}</span>`:''}</div>`}
-let mine=null,uid=null,ready=false,cur=null,busy=false;
+let pend=null,mine=null,uid=null,ready=false,cur=null,busy=false;
 $("grid").innerHTML=E.map(e=>`<article class="card" id="c${e.n}">${car(e.n)}<div class="bd"><span class="no">Entry ${e.n}</span><h3>${esc(e.t)}</h3><p>${esc(e.s)}</p><div class="acts"><button class="b1" data-vote="${e.n}" aria-pressed="false">Vote</button><button class="b2" data-open="${e.n}">View concept</button></div></div></article>`).join('');
 function paint(){
-  for(const e of E){const on=mine===e.n;$("c"+e.n).classList.toggle("mine",on);const b=$("c"+e.n).querySelector("[data-vote]");b.setAttribute("aria-pressed",on);b.textContent=on?"Your vote ✓":"Vote";b.disabled=!ready||busy||closed()}
+  for(const e of E){const on=mine===e.n;$("c"+e.n).classList.toggle("mine",on);const b=$("c"+e.n).querySelector("[data-vote]");b.setAttribute("aria-pressed",on);b.textContent=on?"Your vote ✓":"Vote";b.disabled=!ready||busy||closed()||!!mine}
   const e=E.find(x=>x.n===mine);
-  $("status").innerHTML=!ready?($("status").dataset.err||"Loading your vote…"):(closed()?"Voting has closed. Thank you for taking part. ":"")+(e?`Your vote: <b>Entry ${e.n} · ${esc(e.t)}</b>`:closed()?"":"You haven’t voted yet. Pick one gift.");
-  if(cur){const on=mine===cur;$("dv").textContent=on?"Your vote ✓":"Vote for this gift";$("dv").disabled=!ready||busy||closed();$("dv").setAttribute("aria-pressed",on)}
+  $("status").innerHTML=!ready?($("status").dataset.err||"Loading your vote…"):(closed()?"Voting has closed. Thank you for taking part. ":"")+(e?`Thank you! You voted for <b>Entry ${e.n} · ${esc(e.t)}</b>.`:closed()?"":"You haven’t voted yet. You can vote once.");
+  if(cur){const on=mine===cur;$("dv").textContent=on?"Your vote ✓":"Vote for this gift";$("dv").disabled=!ready||busy||closed()||!!mine;$("dv").setAttribute("aria-pressed",on)}
 }
 function open(n){
   const e=E.find(x=>x.n===n);cur=n;
@@ -151,14 +157,25 @@ function open(n){
   paint();$("dlg").showModal();
 }
 const CLOSE=Date.UTC(2026,11,31,20,0);const closed=()=>Date.now()>=CLOSE;
-async function vote(n){
-  if(!ready||busy||closed())return;busy=true;paint();
-  try{const r=await fetch("/api/vote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({voter:uid,entry:n})});if(!r.ok)throw 0;mine=n;$("note").textContent="Vote saved.";thanks(n)}
+function vote(n){
+  if(!ready||busy||closed()||mine)return;
+  const e=E.find(x=>x.n===n);pend=n;$("cfv").innerHTML=`You’re voting for <b>Entry ${e.n} · ${esc(e.t)}</b>.`;
+  if($("dlg").open)$("dlg").close();$("cf").showModal();
+}
+async function submit(n){
+  busy=true;paint();
+  try{const r=await fetch("/api/vote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({entry:n})});
+    const j=await r.json().catch(()=>({}));
+    if(r.status===409&&j.entry){mine=j.entry;$("note").textContent="You have already voted."}
+    else if(!r.ok){$("note").textContent=j.error||"Your vote couldn’t be saved. Please try again."}
+    else{mine=n;$("note").textContent="Vote saved.";thanks(n)}}
   catch(err){$("note").textContent="Your vote couldn’t be saved. Please try again."}
   busy=false;paint();
 }
 function thanks(n){const e=E.find(x=>x.n===n);if($("dlg").open)$("dlg").close();$("thv").innerHTML=`You voted for <b>Entry ${e.n} · ${esc(e.t)}</b>.`;$("thx").showModal();$("thd").focus()}
 $("thd").onclick=()=>$("thx").close();
+$("cfy").onclick=()=>{$("cf").close();if(pend)submit(pend)};$("cfn").onclick=()=>$("cf").close();
+$("cf").addEventListener("click",ev=>{if(ev.target===$("cf"))$("cf").close()});
 $("thx").addEventListener("click",ev=>{if(ev.target===$("thx"))$("thx").close()});
 document.addEventListener("click",ev=>{const o=ev.target.closest("[data-open]");if(o)return open(o.dataset.open);const v=ev.target.closest("[data-vote]");if(v)vote(v.dataset.vote)});
 $("dlg").addEventListener("close",()=>{$("dg").querySelectorAll("video").forEach(v=>v.pause())});
@@ -170,13 +187,9 @@ document.addEventListener("keydown",ev=>{const s=ev.target.closest&&ev.target.cl
 document.addEventListener("scroll",ev=>{const s=ev.target;if(!s.classList||!s.classList.contains("sc"))return;const c=s.parentNode.querySelector(".ct");if(c)c.textContent=(Math.round(s.scrollLeft/s.clientWidth)+1)+" / "+s.children.length},true);
 paint();
 (async()=>{
-  let vid=null;
-  try{vid=localStorage.getItem("kuecVoter")}catch(e){}
-  if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));try{localStorage.setItem("kuecVoter",vid)}catch(e){}}
-  uid=vid;
   try{
-    const r=await fetch("/api/vote?voter="+encodeURIComponent(uid));
-    if(r.ok){const j=await r.json();if(j.entry)mine=j.entry}
+    const r=await fetch("/api/vote",{cache:"no-store"});
+    if(r.ok){const j=await r.json();uid=j.voter;if(j.entry)mine=j.entry}
   }catch(e){}
   ready=true;paint();
 })();
