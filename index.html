@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KUEC Gift Challenge vote</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEF4FB,#0E1726);--card:light-dark(#FFFFFF,#16233A);--ink:light-dark(#1C2B45,#E8EEF7);--soft:light-dark(#4A5A73,#A9B6CA);--blue:light-dark(#0055B8,#5EA0F0);--red:light-dark(#B83E54,#F07D92);--purple:#8B66C6;--line:light-dark(#D6E2F1,#263753)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:0 20px;font-weight:700}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#0055B8;color:#fff;padding:40px 0 36px}
+header .wrap{display:grid;gap:14px}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:900;max-width:16ch}
+header p{margin:0;font-size:18px;max-width:62ch;color:#DCE8F8}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{background:#fff;color:#0055B8;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.pill.r{background:#B83E54;color:#fff}
+</style>
+<header><div class="wrap">
+<h1>Vote for KUEC’s next signature gift</h1>
+<p>11 gift ideas from your colleagues. Open any gift to read the concept behind it, then vote for the one you would be proudest to give a KUEC visitor.</p>
+<div class="pills"><span class="pill">One vote per person</span><span class="pill">You can change it until voting closes</span><span class="pill r">Voting closes 31 December 2026</span></div>
+</div></header>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+#bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+#status{font-weight:700}
+#status b{color:var(--blue)}
+</style>
+<div id="bar"><div class="wrap"><span id="status">Loading your vote…</span><span id="note" style="color:var(--soft);font-size:14px"></span></div></div>
+
+<style>
+main{padding:28px 0 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent;box-shadow:0 1px 3px rgba(28,43,69,.12)}
+.card.mine{border-color:var(--red)}
+.car{position:relative;background:#fff;aspect-ratio:4/3;overflow:hidden}
+.car.big{aspect-ratio:auto;height:min(58vh,520px);border-radius:12px;overflow:hidden}
+.sc{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;min-width:0;height:100%;margin:0;scroll-snap-align:start;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:10px}
+.sl img,.sl video{max-width:100%;max-height:100%;height:100%;object-fit:contain;display:block;cursor:pointer;min-height:0}
+.sl figcaption{padding-top:6px;text-align:center;font-size:13px;font-weight:700;color:#1C2B45}
+.play{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(0,85,184,.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;pointer-events:none}
+.nav{position:absolute;top:calc(50% - 22px);width:44px;padding:0;background:rgba(28,43,69,.72);color:#fff;font-size:26px;line-height:1}
+.pv{left:8px}.nx{right:8px}
+.ct{position:absolute;top:8px;right:8px;background:rgba(28,43,69,.72);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
+.card .ph{background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:10px;border:0;border-radius:0;min-height:0;width:100%}
+.card img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.no{font-size:13px;font-weight:900;color:var(--red)}
+.card h3{font-size:19px}
+.card p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;background:light-dark(#EEE8F8,#2A2342);color:light-dark(#5B3F99,#CDB8F2);border-radius:999px;padding:3px 10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.b1{background:var(--blue);color:#fff}
+.b2{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.b1[aria-pressed=true]{background:var(--red)}
+</style>
+<main><div class="wrap"><div class="grid" id="grid"></div></div></main>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;max-width:min(920px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(14,23,38,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:26px}
+.db{padding:20px;display:grid;gap:18px}
+.big{background:#fff;border-radius:12px;display:flex;justify-content:center;padding:12px}
+.big img{max-width:100%;max-height:58vh;object-fit:contain}
+.pts{margin:0;padding-left:20px;display:grid;gap:6px}
+.before{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:14px;align-items:center;background:light-dark(#FBEFF1,#2B1B22);border-radius:12px;padding:12px}
+.before img{width:100%;background:#fff;border-radius:8px}
+.before b{color:var(--red);font-size:13px}
+.df{padding:0 20px 20px;display:flex;gap:10px;flex-wrap:wrap}
+.x{background:transparent;color:var(--ink);font-size:24px;padding:0 12px}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><div class="no" id="dn"></div><h2 id="dt"></h2></div><button class="x" id="dx" aria-label="Close">×</button></div>
+<div class="db"><div id="dg"></div><p id="dp" style="margin:0;font-size:17px"></p><ul class="pts" id="dl"></ul><div id="dbf"></div></div>
+<div class="df"><button class="b1" id="dv">Vote for this gift</button><button class="b2" id="dc">Back to all gifts</button></div></dialog>
+
+
+<script>
+{
+const E=[
+{n:"01",t:"Desert Rose Desk Set",s:"Three desk pieces inspired by UAE heritage: a lamp, a hook and a charging dock.",p:"A set of three everyday desk gifts that bring the UAE and KUEC’s identity onto a visitor’s desk.",l:["Desert Rose Map Lamp: a lamp shaped like the desert rose, with a UAE map in the base and Abu Dhabi glowing. Touch the KUEC stripe dots to dim.","Dhow Desk Hook: the UAE’s heritage dhow as a desk hook. The hull holds a bag or headset, the anchor holds keys.","Stripe Dock: a wireless charging dock with a pen holder in the KUEC stripe colours."],b:"Three desk ideas, later developed into animated product concepts."},
+{n:"02",t:"ORBIT Innovation Gyroscope",s:"An illuminated K inside four rings that each represent a KUEC area.",p:"An illuminated central K surrounded by four independently rotating rings.",l:["Each ring represents a KUEC area: Science & Technology Park, Commercialization, Investment & Funding, and the Centre of Excellence.","Touch LED base with USB-C power.","QR code proposed, linking to KUEC content."]},
+{n:"03",t:"KUEC Desk Clock Collection",s:"Glass desk clocks and everyday KUEC gifts, grown from a palm tree concept.",p:"Started as a palm tree with a K made of four puzzle pieces, one for each KUEC business area. It has since grown into a collection of nine options.",l:["Glass desk clocks: a clear K with a palm, a clear K on its own, and two KUEC lettering clocks.","Everyday gifts: a four-verticals pen holder, a KUEC pen case, a KUEC power bank and a KUEC dates gift box."],b:"Palm tree desk souvenir with a four-piece puzzle K on a soil base."},
+{n:"04",t:"Wooden Candle Gift Box",s:"A candle gift box whose lid becomes a desk display.",p:"A wooden candle gift box whose cover converts into a desk display.",l:["Illustrations of Emirati figures, science and industry, joined by a connecting line of light.","Fold-away stand turns the lid into a display piece.","Several illustration and format variations of the same concept."]},
+{n:"05",t:"The Connection · Illuminated",s:"A glowing sculpture of intertwined ribbons with circuit details.",p:"An intertwined sculptural desk piece with circuit details, now lit from within.",l:["It glows: warm light shines through the ribbons and circuits.","It is practical: rechargeable or plug-in (USB-C), with touch dimming.","It feels Emirati: a softly lit Al Sadu pattern runs around the base."],b:"An intertwined sculptural desk piece with circuit details."},
+{n:"06",t:"Ripple of Impact",s:"A seed and three rising waves: one idea, expanding possibilities.",p:"A faceted seed with three expanding waves, now with a working clock and calendar. Theme: One Idea. Expanding Possibilities.",l:["The seed: a faceted wooden seed marks the start of an idea and moves along the ribbon to show the month.","The waves: three rising arcs show the idea spreading and gaining impact.","The base: an oval wooden base with a clock, a date display and KUEC lettering.","Sustainable materials proposed: recycled metal, responsibly sourced wood, repairable parts."],b:"A faceted seed with three expanding waves."},
+{n:"07",t:"Puzzle Desk Collection",s:"Six desk objects and working puzzles for everyday use.",p:"Six new concepts combining everyday desk objects with puzzle play.",l:["Foldlab laptop stand, Loop Folio desk folio and Idea Slate erasable board.","Time Tile puzzle clock, Focus Turn desk timer and Glow Dock puzzle light."],b:"A K-inspired phone stand, an interlocking wooden puzzle cube and a pen rest made from reclaimed material."},
+{n:"08",t:"Lumen Portal & Gateway Coin",s:"Two options: a glowing keepsake or a smart presentation coin.",p:"This entry offers two options.",l:["Option A, KUEC Lumen Portal: a circular illuminated keepsake with a rechargeable, detachable light unit, weighted dock and USB-C charging.","Option B, KUEC Smart Gateway Coin: a premium presentation coin with NFC that links recipients to updatable KUEC digital content."]},
+{n:"09",t:"The Floating Pearl",s:"A pearl suspended in acrylic, with two heritage sculpture options.",p:"This entry offers three options.",l:["Option A, A Floating Pearl: a pearl supported inside a clear acrylic cube, with blue and purple elements and heritage patterns.","Option B, Athar: a sculpture of rotating upright planes featuring dunes and Sadu-inspired patterns.","Option C, Heritage and Innovation: an intertwined sculpture combining heritage latticework with contemporary forms."]},
+{n:"10",t:"KUEC Innovation Bridge",s:"Arches joining research and industry over a UAE skyline.",p:"Arches in silver and gold over a UAE skyline, a globe with a clock above the UAE, and a digital calendar in the base.",l:["Collaboration: two arches bring research and industry together.","UAE heritage: wind towers stand beside modern skyscrapers.","Global reach: a clock sits above the UAE on the globe.","Useful every day: a built-in digital calendar."],b:"Crossing arches with heritage patterns, a skyline and a globe highlighting the UAE."},
+{n:"11",t:"The Pearl of Possibility",s:"A sculpture that reads as a K from the front and a dhow sail from the side.",p:"This entry offers two options.",l:["Option A, The Pearl of Possibility: a sculpture on a rotating base that shows a K from the front and a dhow sail from the side.","Option B, The Pearl Revealed: a K-shaped pearl brooch presented in a shell-shaped box with a fitted interior."]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const G={
+"01":[{s:"v1.jpg",v:"v1.mp4",c:"Desert Rose Map Lamp"},{s:"v2.jpg",v:"v2.mp4",c:"Dhow Desk Hook"},{s:"v3.jpg",v:"v3.mp4",c:"Stripe Dock"}],
+"03":[["e03_1","Glass K and palm clock"],["e03_2","Clear K with palm"],["e03_3","Clear K only"],["e03_4","Logo-style letters clock"],["e03_5","KUEC letters clock"],["e03_6","Four-verticals pen holder"],["e03_7","KUEC pen case"],["e03_8","KUEC power bank"],["e03_9","KUEC dates gift box"]],
+"04":[["e04_1","Variation A"],["e04_2","Variation B"],["e04_3","Variation C"],["e04_4","Variation D"]],
+"07":[["e07_1","Foldlab laptop stand"],["e07_2","Loop Folio desk folio"],["e07_3","Idea Slate erasable board"],["e07_4","Time Tile puzzle clock"],["e07_5","Focus Turn desk timer"],["e07_6","Glow Dock puzzle light"]],
+"08":[["e08_1","Option A · KUEC Lumen Portal"],["e08_2","Option B · KUEC Smart Gateway Coin"]],
+"09":[["e09_1","Option A · A Floating Pearl"],["e09_2","Option B · Athar"],["e09_3","Option C · Heritage and Innovation"]],
+"10":[["e10_1","Final design"],["e10_2","Hand-built model"]],
+"11":[["e11_1","Option A · The Pearl of Possibility"],["e11_2","Option B · The Pearl Revealed"]]};
+const pics=n=>(G[n]||[["e"+n,""]]).map(g=>Array.isArray(g)?{s:g[0]+".jpg",c:g[1]}:g);
+function car(n,big){const ps=pics(n),t=E.find(e=>e.n===n).t;
+ return `<div class="car${big?" big":""}"><div class="sc" tabindex="0" aria-label="Pictures of Entry ${n}">${ps.map((p,i)=>`<figure class="sl">${p.v&&big?`<video src="img/${p.v}" poster="img/${p.s}" controls muted playsinline preload="none"></video>`:`<img src="img/${p.s}" alt="Entry ${n}: ${esc(t)}${p.c?" – "+esc(p.c):""}" loading="lazy"${big?"":` data-open="${n}"`}>`}${p.v&&!big?'<span class="play" aria-hidden="true">▶</span>':''}${p.c?`<figcaption>${esc(p.c)}</figcaption>`:''}</figure>`).join('')}</div>${ps.length>1?`<button class="nav pv" aria-label="Previous picture">‹</button><button class="nav nx" aria-label="Next picture">›</button><span class="ct">1 / ${ps.length}</span>`:''}</div>`}
+let mine=null,uid=null,ready=false,cur=null,busy=false;
+$("grid").innerHTML=E.map(e=>`<article class="card" id="c${e.n}">${car(e.n)}<div class="bd"><span class="no">Entry ${e.n}</span><h3>${esc(e.t)}</h3><p>${esc(e.s)}</p><div class="acts"><button class="b1" data-vote="${e.n}" aria-pressed="false">Vote</button><button class="b2" data-open="${e.n}">View concept</button></div></div></article>`).join('');
+function paint(){
+  for(const e of E){const on=mine===e.n;$("c"+e.n).classList.toggle("mine",on);const b=$("c"+e.n).querySelector("[data-vote]");b.setAttribute("aria-pressed",on);b.textContent=on?"Your vote ✓":"Vote";b.disabled=!ready||busy||closed()}
+  const e=E.find(x=>x.n===mine);
+  $("status").innerHTML=!ready?($("status").dataset.err||"Loading your vote…"):(closed()?"Voting has closed. Thank you for taking part. ":"")+(e?`Your vote: <b>Entry ${e.n} · ${esc(e.t)}</b>`:closed()?"":"You haven’t voted yet. Pick one gift.");
+  if(cur){const on=mine===cur;$("dv").textContent=on?"Your vote ✓":"Vote for this gift";$("dv").disabled=!ready||busy||closed();$("dv").setAttribute("aria-pressed",on)}
+}
+function open(n){
+  const e=E.find(x=>x.n===n);cur=n;
+  $("dn").textContent="Entry "+e.n;$("dt").textContent=e.t;$("dg").innerHTML=car(e.n,true);$("dp").textContent=e.p;
+  $("dl").innerHTML=e.l.map(x=>`<li>${esc(x)}</li>`).join('');
+  $("dbf").innerHTML=e.b?`<div class="before"><img src="img/b${e.n}.jpg" alt="Original submission for Entry ${e.n}"><div><b>ORIGINAL IDEA</b><div>${esc(e.b)}</div></div></div>`:'';
+  paint();$("dlg").showModal();
+}
+const CLOSE=Date.UTC(2026,11,31,20,0);const closed=()=>Date.now()>=CLOSE;
+async function vote(n){
+  if(!ready||busy||closed())return;busy=true;paint();
+  try{const r=await fetch("/api/vote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({voter:uid,entry:n})});if(!r.ok)throw 0;mine=n;$("note").textContent="Vote saved."}
+  catch(err){$("note").textContent="Your vote couldn’t be saved. Please try again."}
+  busy=false;paint();
+}
+document.addEventListener("click",ev=>{const o=ev.target.closest("[data-open]");if(o)return open(o.dataset.open);const v=ev.target.closest("[data-vote]");if(v)vote(v.dataset.vote)});
+$("dlg").addEventListener("close",()=>{$("dg").querySelectorAll("video").forEach(v=>v.pause())});
+$("dx").onclick=()=>$("dlg").close();$("dc").onclick=()=>$("dlg").close();$("dv").onclick=()=>vote(cur);
+$("dlg").addEventListener("click",ev=>{if(ev.target===$("dlg"))$("dlg").close()});
+function step(c,d){const s=c.querySelector(".sc");s.scrollTo({left:s.scrollLeft+d*s.clientWidth,behavior:"smooth"})}
+document.addEventListener("click",ev=>{const b=ev.target.closest(".nav");if(!b)return;ev.stopPropagation();step(b.closest(".car"),b.classList.contains("nx")?1:-1)},true);
+document.addEventListener("keydown",ev=>{const s=ev.target.closest&&ev.target.closest(".sc");if(!s||!["ArrowLeft","ArrowRight"].includes(ev.key))return;ev.preventDefault();step(s.parentNode,ev.key==="ArrowRight"?1:-1)});
+document.addEventListener("scroll",ev=>{const s=ev.target;if(!s.classList||!s.classList.contains("sc"))return;const c=s.parentNode.querySelector(".ct");if(c)c.textContent=(Math.round(s.scrollLeft/s.clientWidth)+1)+" / "+s.children.length},true);
+paint();
+(async()=>{
+  let vid=null;
+  try{vid=localStorage.getItem("kuecVoter")}catch(e){}
+  if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));try{localStorage.setItem("kuecVoter",vid)}catch(e){}}
+  uid=vid;
+  try{
+    const r=await fetch("/api/vote?voter="+encodeURIComponent(uid));
+    if(r.ok){const j=await r.json();if(j.entry)mine=j.entry}
+  }catch(e){}
+  ready=true;paint();
+})();
+}
+</script>
+</body>
+</html>
