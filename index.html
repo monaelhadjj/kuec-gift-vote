@@ -91,6 +91,21 @@ dialog::backdrop{background:rgba(14,23,38,.6)}
 <div class="df"><button class="b1" id="dv">Vote for this gift</button><button class="b2" id="dc">Back to all gifts</button></div></dialog>
 
 
+<style>
+#thx{max-width:min(440px,92vw);text-align:center}
+#thx .tb{padding:32px 28px 26px;display:grid;gap:12px;justify-items:center}
+#thx .ck{width:72px;height:72px;border-radius:50%;background:#0055B8;display:flex;align-items:center;justify-content:center}
+#thx h2{font-size:28px;color:var(--ink)}
+#thx p{margin:0;color:var(--soft)}
+#thx b{color:var(--blue)}
+</style>
+<dialog id="thx" aria-labelledby="tht"><div class="tb">
+<div class="ck" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+<h2 id="tht">Thank you for your vote!</h2>
+<p id="thv"></p>
+<p style="font-size:14px">You can change your vote until 31 December 2026.</p>
+<button class="b1" id="thd" style="margin-top:6px">Done</button>
+</div></dialog>
 <script>
 {
 const E=[
@@ -138,10 +153,13 @@ function open(n){
 const CLOSE=Date.UTC(2026,11,31,20,0);const closed=()=>Date.now()>=CLOSE;
 async function vote(n){
   if(!ready||busy||closed())return;busy=true;paint();
-  try{const r=await fetch("/api/vote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({voter:uid,entry:n})});if(!r.ok)throw 0;mine=n;$("note").textContent="Vote saved."}
+  try{const r=await fetch("/api/vote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({voter:uid,entry:n})});if(!r.ok)throw 0;mine=n;$("note").textContent="Vote saved.";thanks(n)}
   catch(err){$("note").textContent="Your vote couldn’t be saved. Please try again."}
   busy=false;paint();
 }
+function thanks(n){const e=E.find(x=>x.n===n);if($("dlg").open)$("dlg").close();$("thv").innerHTML=`You voted for <b>Entry ${e.n} · ${esc(e.t)}</b>.`;$("thx").showModal();$("thd").focus()}
+$("thd").onclick=()=>$("thx").close();
+$("thx").addEventListener("click",ev=>{if(ev.target===$("thx"))$("thx").close()});
 document.addEventListener("click",ev=>{const o=ev.target.closest("[data-open]");if(o)return open(o.dataset.open);const v=ev.target.closest("[data-vote]");if(v)vote(v.dataset.vote)});
 $("dlg").addEventListener("close",()=>{$("dg").querySelectorAll("video").forEach(v=>v.pause())});
 $("dx").onclick=()=>$("dlg").close();$("dc").onclick=()=>$("dlg").close();$("dv").onclick=()=>vote(cur);
